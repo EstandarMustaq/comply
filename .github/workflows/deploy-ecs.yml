@@ -134,14 +134,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: "[SETUP] Configure AWS credentials via OIDC"
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739
         with:
           aws-region: ${{ vars.AWS_REGION }}
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
 
       - name: "[CONFIG] Render API container task definition"
         id: task-definition
-        uses: aws-actions/amazon-ecs-render-task-definition@8d79160660ad39c402a16e5fc7cd2a32e8f7d6b7
+        uses: aws-actions/amazon-ecs-render-task-definition@312c0ac6c469114106a46ec75c89d84f232c0ddc
         with:
           task-definition: ${{ inputs.task-definition }}
           container-name: comply-api
@@ -149,14 +149,14 @@ jobs:
 
       - name: "[CONFIG] Render UI container task definition"
         id: ui-task-definition
-        uses: aws-actions/amazon-ecs-render-task-definition@8d79160660ad39c402a16e5fc7cd2a32e8f7d6b7
+        uses: aws-actions/amazon-ecs-render-task-definition@312c0ac6c469114106a46ec75c89d84f232c0ddc
         with:
           task-definition: ${{ steps.task-definition.outputs.task-definition }}
           container-name: comply-ui
           image: ${{ needs.verify.outputs.ui-image }}
 
       - name: "[DEPLOY] Deploy ECS task definition and await stability"
-        uses: aws-actions/amazon-ecs-deploy-task-definition@a00d4d57ac0de1a99b39fe469f3d898d38717c2b
+        uses: aws-actions/amazon-ecs-deploy-task-definition@9063232df05ea8445e5f7a43715a5e9b8a5cfa9f
         with:
           task-definition: ${{ steps.ui-task-definition.outputs.task-definition }}
           service: ${{ inputs.service }}
